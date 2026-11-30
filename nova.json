@@ -1,0 +1,87 @@
+{
+	"$schema": "https://nova.loremus.gay/nova.json",
+	"name": "Better Together",
+	"tagline": "A habit tracker for love birds.",
+	"description": {
+		"project": "Better Together is a collaborative habit-tracking application for partners and accountability groups. Users create shared habits, assign daily tasks, submit text or image proof, and approve or decline each other's progress.",
+		"technical": "A full-stack Next.js application using React 19, Server Components, Server Actions, PostgreSQL, Drizzle ORM, Better Auth, Zod, React Hook Form, S3-compatible RustFS storage, Tailwind CSS, and a role-based habit authorization system."
+	},
+	"urls": {
+		"project": "https://better-together.loremus.gay",
+		"website": "https://loremus.gay"
+	},
+	"tech": [
+		"Next.js",
+		"React",
+		"TypeScript",
+		"Tailwind CSS",
+		"PostgreSQL",
+		"Drizzle ORM",
+		"Better Auth",
+		"AWS S3 SDK",
+		"RustFS",
+		"Zod",
+		"React Hook Form",
+		"Docker Compose"
+	],
+	"highlights": [
+		"Shared habits with admin, member, and checker roles",
+		"Server-rendered dashboard and habit workspaces",
+		"Task-level proof submissions with text and image evidence",
+		"Proof approval and rejection workflow",
+		"Automatic notifications for invitations and habit activity",
+		"365-day accepted-proof streak heatmap",
+		"S3-compatible media storage with signed download URLs",
+		"Resizable responsive interface with separate habit navigation",
+		"Typed Result-based error handling and request-level logging"
+	],
+	"features": [
+		{
+			"name": "Shared habits",
+			"description": "Create a habit with a name, description, and optional header image, then invite partners or accountability members.",
+			"implementation": "Habits, memberships, and role assignments are stored in PostgreSQL. Creating a habit automatically assigns the creator as admin and creates onboarding tasks.",
+			"tech": ["Next.js", "Server Actions", "Drizzle ORM", "PostgreSQL"]
+		},
+		{
+			"name": "Role-based access",
+			"description": "Support administrators, regular members, and proof checkers in every habit.",
+			"implementation": "Server Actions verify the current Better Auth session and query the habit membership table before allowing administrative or verification operations.",
+			"tech": ["Better Auth", "Drizzle ORM", "PostgreSQL"]
+		},
+		{
+			"name": "Tasks and proof",
+			"description": "Admins create recurring task definitions, while members submit descriptions and optional evidence for each task.",
+			"implementation": "Proof records reference both a task and submitting user, begin as pending, and can be accepted or declined by another authorized user.",
+			"tech": ["React", "Next.js", "Zod", "Drizzle ORM", "PostgreSQL"]
+		},
+		{
+			"name": "Image evidence",
+			"description": "Attach PNG, JPEG, or GIF proof images and habit header images.",
+			"implementation": "The media API validates uploads, stores objects in S3-compatible storage, records media ownership in PostgreSQL, and generates time-limited signed URLs for display.",
+			"tech": ["AWS S3 SDK", "RustFS", "PostgreSQL", "Drizzle ORM"]
+		},
+		{
+			"name": "Notifications",
+			"description": "Notify users when habits, tasks, members, or proof submissions change.",
+			"implementation": "Notifications are persisted against recipient users and exposed through the dashboard dropdown, with unread status and server-side read authorization.",
+			"tech": ["Next.js", "Server Components", "Server Actions", "PostgreSQL"]
+		},
+		{
+			"name": "Streak calendar",
+			"description": "Visualize accepted progress over a rolling 365-day period.",
+			"implementation": "The dashboard queries accepted proof submissions and groups them by local date, then renders activity density using calendar grid color levels.",
+			"tech": ["React", "TypeScript", "Tailwind CSS"]
+		},
+		{
+			"name": "Responsive dashboard",
+			"description": "Organize habits, incomplete tasks, proof, notifications, account controls, and streak information in a flexible interface.",
+			"implementation": "Server-rendered dashboard panels are composed with resizable UI panels and responsive Tailwind layouts.",
+			"tech": ["Next.js", "React", "Tailwind CSS", "Base UI"]
+		}
+	],
+	"status": "maintained",
+	"presentation": {
+		"poster": "https://better-together.loremus.gay/header.png",
+		"logo": "https://better-together.loremus.gay/logo.png"
+	}
+}
